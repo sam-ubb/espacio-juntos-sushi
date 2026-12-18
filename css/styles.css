@@ -1036,6 +1036,19 @@ address {
   color: var(--arroz);
   font-weight: 700;
 }
+.redes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--esp-1);
+  margin-top: var(--esp-2);
+}
+.redes a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 44px;             /* área táctil cómoda en el celular */
+}
 .footer__legal {
   margin-top: var(--esp-5);
   padding-top: var(--esp-3);
