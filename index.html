@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<!-- lang="es-CL": le dice al navegador y a los lectores de pantalla en qué idioma está la página.
+     También ayuda a Google a mostrarla en búsquedas de Chile. -->
+<html lang="es-CL">
+<head>
+  <!-- charset: permite tildes y ñ sin que aparezcan símbolos raros. -->
+  <meta charset="UTF-8">
+  <!-- viewport: sin esta línea, el celular muestra la página "achicada" como si fuera de computador. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO local (RNF4): el título y la descripción son lo que aparece en Google. -->
+  <title>Espacio Juntos Sushi | Sushi a domicilio en Coronel</title>
+  <meta name="description" content="Sushi, ceviche, sushi burgers y menús en Villa La Posada, Coronel. Pide por WhatsApp para delivery o retiro, ahora o agendado.">
+
+  <!-- Open Graph: cómo se ve el enlace cuando lo comparten por WhatsApp o Facebook. -->
+  <meta property="og:title" content="Espacio Juntos Sushi, Coronel">
+  <meta property="og:description" content="Pide tu sushi por WhatsApp: delivery o retiro en Villa La Posada.">
+  <meta property="og:image" content="assets/img/barco-30-piezas.jpeg">
+
+  <link rel="icon" href="assets/logo/logo1.jpeg">
+
+  <!-- Tipografías del diseño (Lilita One para títulos, Nunito para texto). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Enlace para saltar al contenido: quien navega con teclado no tiene que pasar por todo el menú (RNF3).
+       Queda oculto hasta que recibe el foco con Tab. -->
+  <a class="saltar" href="#carta">Saltar a la carta</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <!-- <header>: la cabecera del sitio. Se repite igual en todas las secciones. -->
+  <header class="header">
+    <a href="#inicio" class="header__marca">
+      <!-- alt describe la imagen para quien no la ve. El id permite cambiar el logo por temporada desde JS. -->
+      <img id="logo" data-logo src="assets/logo/logo1.jpeg" alt="Espacio Juntos Sushi Coronel" width="56" height="48">
+      <span>Espacio Juntos</span>
+    </a>
+
+    <!-- El botón de menú solo se ve en el celular. aria-expanded le avisa a los lectores de pantalla si está abierto. -->
+    <!-- Acciones de la derecha: el carrito (siempre visible) y el botón de menú (solo en el celular). -->
+    <div class="header__acciones">
+      <!-- Carrito: como el header es fijo (sticky), este botón está siempre a la vista. -->
+      <button id="btn-carrito" class="header__carrito" type="button" aria-controls="carrito">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <span class="visualmente-oculto">Ver pedido,</span>
+        <!-- Globito con la cantidad. JS lo oculta (hidden) cuando el carrito está vacío. -->
+        <span id="contador-carrito" class="contador" hidden>0</span>
+        <span class="visualmente-oculto">productos</span>
+      </button>
+
+      <button class="header__menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="visualmente-oculto">Abrir menú</span>
+        <!-- aria-hidden="true": el icono es decorativo; el texto oculto de arriba ya dice qué hace el botón. -->
+        <svg class="icono icono--menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="icono icono--cerrar" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- <nav>: marca este bloque como la navegación principal. -->
+    <nav id="menu-principal" aria-label="Principal">
+      <ul>
+        <li><a href="#promociones">Promos</a></li>
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- <main>: el contenido principal. Debe haber uno solo por página. -->
+  <main>
+
+    <!-- ===================== INICIO ===================== -->
+    <!-- <section> + un título (h1/h2): cada sección es un bloque temático con su propio encabezado. -->
+    <section id="inicio" class="hero">
+      <!-- La foto va de fondo (el CSS la pone detrás del texto, a todo el ancho). -->
+      <img class="hero__foto" src="assets/img/barco-30-piezas.jpeg" alt="Barco de 30 piezas de sushi variado">
+      <div class="hero__contenido">
+        <!-- La mascota del logo. data-logo: JS la cambia por la versión de Navidad o Año Nuevo según la fecha.
+             alt="" porque es decorativa: el nombre del local ya está en el logo del header. -->
+        <!-- El <span> es el círculo; la imagen va agrandada adentro para mostrar solo la cara (zoom). -->
+        <span class="hero__mascota"><img data-logo src="assets/logo/logo1.jpeg" alt=""></span>
+        <!-- Hay un solo h1 por página: es el título más importante y Google le da mucho peso. -->
+        <h1>Sushi para compartir en Coronel</h1>
+        <p>Delivery y retiro en Villa La Posada. Pide ahora o agenda tu pedido para más tarde.</p>
+        <!-- JS completará este texto: "Abierto hasta 01:30" o "Cerrado · abre a las 14:00". -->
+        <p id="estado-local" class="estado" aria-live="polite"></p>
+        <div class="hero__botones">
+          <a class="boton" href="#carta">Ver carta</a>
+          <a class="boton boton--secundario" href="#carta">Agendar pedido</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROMOCIONES ===================== -->
+    <section id="promociones" class="olas-claras" aria-labelledby="titulo-promos">
+      <h2 id="titulo-promos">Promociones</h2>
+      <!-- Contenedor vacío: JS lo llena con los productos marcados destacado: true en menu.js. -->
+      <div id="lista-promos" class="promos"></div>
+    </section>
+
+    <!-- ===================== CARTA ===================== -->
+    <section id="carta" aria-labelledby="titulo-carta">
+      <h2 id="titulo-carta">Carta</h2>
+      <!-- Índice de categorías (RF2). JS crea un enlace por categoría. Queda fijo arriba
+           mientras se recorre la carta y marca la categoría que se está viendo. -->
+      <nav id="indice-categorias" class="indice-categorias" aria-label="Categorías de la carta"></nav>
+      <div id="lista-productos"></div>
+    </section>
+
+    <!-- ===================== NOSOTROS ===================== -->
+    <!-- El texto va escrito en el HTML (no en JS) porque casi no cambia y así Google lo puede leer. -->
+    <section id="nosotros" aria-labelledby="titulo-nosotros">
+      <h2 id="titulo-nosotros">Nosotros</h2>
+      <p>Somos cocineros profesionales en gastronomía internacional y desde 2019 nos dedicamos a este emprendimiento. Tenemos amplia experiencia en sushi de barrio, casinos y restaurantes.</p>
+      <p>Hoy ofrecemos delivery y retiro en Villa La Posada, sector Escuadrón, Coronel, y puedes agendar tu pedido para la hora que quieras.</p>
+
+      <!-- Tres datos destacados. Solo información real que nos dio el local. -->
+      <ul class="destacados">
+        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><strong>Desde 2019</strong><span>cocinando en Coronel</span></li>
+        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg><strong>Cocineros profesionales</strong><span>en gastronomía internacional</span></li>
+        <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><strong>Eventos con teppanyaki</strong><span>y show en vivo</span></li>
+      </ul>
+    </section>
+
+    <!-- ===================== EVENTOS ===================== -->
+    <section id="eventos" class="olas-naranjas" aria-labelledby="titulo-eventos">
+      <h2 id="titulo-eventos">Eventos</h2>
+      <p>Llevamos el sushi a tu celebración: cocinamos en tu lugar con técnica teppanyaki y show en vivo.</p>
+      <!-- Enlace directo a WhatsApp con un mensaje ya escrito (RF6b).
+           target="_blank" abre en otra pestaña; rel="noopener" es una medida de seguridad para esos casos. -->
+      <a class="boton" href="https://wa.me/56994339425?text=Hola%2C%20quiero%20cotizar%20un%20evento%20con%20teppanyaki."
+         target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+    </section>
+
+    <!-- ===================== CONTACTO ===================== -->
+    <section id="contacto" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto">Contacto y horarios</h2>
+
+      <!-- <address>: etiqueta pensada para datos de contacto. -->
+      <address class="contacto__info">
+        <ul class="datos-contacto">
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Calle Mangin, sector Villa La Posada, Escuadrón, Coronel</span></li>
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Delivery y retiro en el local</span></li>
+          <!-- tel: abre el marcador del teléfono al tocarlo. -->
+          <li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+56994339425">+56 9 9433 9425</a></li>
+          <!-- TODO: agregar Instagram / Facebook cuando los tengamos. -->
+        </ul>
+        <div class="contacto__botones">
+          <!-- WhatsApp es el canal principal del local: por eso es el botón más visible. -->
+          <a class="boton" href="https://wa.me/56994339425" target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Escribir por WhatsApp</a>
+          <!-- Abre Google Maps con la ruta desde donde esté el cliente. -->
+          <a class="boton boton--secundario" href="https://www.google.com/maps/dir/?api=1&amp;destination=Espacio+Juntos+Sushi,+Coronel,+Chile"
+             target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Cómo llegar</a>
+        </div>
+      </address>
+
+      <!-- Tabla de horarios: es información tabular de verdad, así que <table> es la etiqueta correcta.
+           JS la llena desde NEGOCIO.horarios y marca el día de hoy. -->
+      <table class="horarios">
+        <caption>Horario de atención</caption>
+        <tbody id="tabla-horarios"></tbody>
+      </table>
+
+      <!-- Mapa de Google sin necesidad de clave de API. Buscamos por el NOMBRE del local (su ficha de Google)
+           en vez de la calle: así el pin cae justo en el negocio. z=16 = zoom de barrio. title es obligatorio en un iframe para accesibilidad. -->
+      <iframe class="mapa"
+        title="Mapa: ubicación de Espacio Juntos Sushi en Coronel"
+        src="https://www.google.com/maps?q=Espacio+Juntos+Sushi,+Coronel,+Chile&amp;z=16&amp;output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <!-- Repite lo esencial: mucha gente baja al final de la página a buscar justo esto. -->
+  <footer class="footer olas-cafe">
+    <div class="footer__columnas">
+      <div class="footer__marca">
+        <img data-logo src="assets/logo/logo1.jpeg" alt="" width="64" height="64">
+        <p><strong>Espacio Juntos Sushi</strong><br>Sushi para compartir en Coronel</p>
+      </div>
+      <div>
+        <p class="footer__titulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Dónde estamos</p>
+        <p>Calle Mangin, sector Villa La Posada, Escuadrón, Coronel</p>
+      </div>
+      <div>
+        <p class="footer__titulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Horario</p>
+        <!-- JS escribe aquí el horario resumido: "Lunes a sábado: 14:00 – 01:30", etc. -->
+        <p id="horario-resumen"></p>
+      </div>
+      <div>
+        <p class="footer__titulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Pedidos</p>
+        <p><a href="https://wa.me/56994339425" target="_blank" rel="noopener">WhatsApp +56 9 9433 9425</a></p>
+        <!-- TODO: redes sociales cuando el local nos las confirme. -->
+      </div>
+    </div>
+    <p class="footer__legal">© <span id="anio"></span> Espacio Juntos Sushi · Coronel</p>
+  </footer>
+
+  <!-- ===================== CARRITO ===================== -->
+  <!-- ===================== BARRA DE PEDIDO ===================== -->
+  <!-- Aparece abajo SOLO cuando hay productos en el carrito (JS le quita "hidden").
+       Queda al alcance del pulgar y muestra el total sin tener que abrir el carrito. -->
+  <button id="barra-pedido" class="barra-pedido" type="button" aria-controls="carrito" hidden>
+    <span id="barra-cantidad" class="barra-pedido__cantidad">0</span>
+    <span class="barra-pedido__texto">Ver pedido</span>
+    <span id="barra-total" class="barra-pedido__total">$0</span>
+  </button>
+
+  <!-- <dialog>: ventana nativa del navegador. Trae gratis el cierre con Esc, el foco atrapado dentro
+       y el fondo bloqueado, cosas que antes había que programar a mano. -->
+  <dialog id="carrito" class="carrito" aria-labelledby="titulo-carrito">
+    <div class="carrito__cabecera">
+      <h2 id="titulo-carrito">Tu pedido</h2>
+      <button id="cerrar-carrito" type="button" aria-label="Cerrar pedido">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- El pedido va en 3 pasos numerados: así el cliente sabe qué falta y en qué orden. -->
+    <section class="paso" aria-labelledby="paso-1">
+      <h3 id="paso-1" class="paso__titulo"><span class="paso__numero">1</span>Tu pedido</h3>
+      <!-- JS dibuja aquí los productos agregados. -->
+      <ul id="items-carrito" class="carrito__items"></ul>
+      <p class="carrito__total">Total: <strong id="total-carrito">$0</strong></p>
+      <!-- TODO: cuando el local nos diga el costo y las zonas de delivery, mostrarlo aquí. -->
+      <p class="carrito__nota">El costo del delivery se confirma por WhatsApp.</p>
+    </section>
+
+    <!-- Formulario del pedido (RF5 y RF6).
+         Cada <input> tiene su <label> con for="..." = id del input: así, al tocar el texto se activa el campo,
+         y el lector de pantalla sabe qué se debe escribir. -->
+    <form id="form-pedido" class="formulario">
+      <section class="paso" aria-labelledby="paso-2">
+        <h3 id="paso-2" class="paso__titulo"><span class="paso__numero">2</span>Entrega</h3>
+
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+
+        <!-- "Control segmentado": dos opciones grandes lado a lado en vez de radios chicos.
+             Por dentro siguen siendo radios (accesibles con teclado); el <span> es lo que se ve. -->
+        <fieldset class="segmentado">
+          <legend>¿Cómo lo recibes?</legend>
+          <label><input class="visualmente-oculto" type="radio" name="entrega" value="Delivery" checked><span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Delivery</span></label>
+          <label><input class="visualmente-oculto" type="radio" name="entrega" value="Retiro"><span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Retiro</span></label>
+        </fieldset>
+
+        <!-- JS oculta la dirección si el cliente elige "Retiro". -->
+        <div id="campo-direccion" class="campo">
+          <label for="direccion">Dirección</label>
+          <input id="direccion" name="direccion" type="text" autocomplete="street-address" placeholder="Calle, número y sector">
+        </div>
+      </section>
+
+      <section class="paso" aria-labelledby="paso-3">
+        <h3 id="paso-3" class="paso__titulo"><span class="paso__numero">3</span>Pago y horario</h3>
+
+        <label for="pago">Forma de pago</label>
+        <!-- TODO: confirmar con el local qué formas de pago aceptan. -->
+        <select id="pago" name="pago">
+          <option>Efectivo</option>
+          <option>Transferencia</option>
+          <option>Tarjeta</option>
+        </select>
+
+        <fieldset class="segmentado">
+          <legend>¿Para cuándo?</legend>
+          <label><input class="visualmente-oculto" type="radio" name="cuando" value="ahora" checked><span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>Lo antes posible</span></label>
+          <label><input class="visualmente-oculto" type="radio" name="cuando" value="agendado"><span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Agendar</span></label>
+        </fieldset>
+
+        <!-- Solo se muestra si elige "Agendar". hidden lo oculta de entrada. -->
+        <div id="campos-agenda" class="campos-agenda" hidden>
+          <div class="campo">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date">
+          </div>
+          <div class="campo">
+            <label for="hora">Hora</label>
+            <input id="hora" name="hora" type="time">
+          </div>
+        </div>
+
+        <label for="comentarios">Comentarios (opcional)</label>
+        <textarea id="comentarios" name="comentarios" rows="2" placeholder="Ej: sin cebollín, handrolls sin nori"></textarea>
+      </section>
+
+      <!-- Aquí JS escribe los errores. role="alert" hace que el lector de pantalla los lea apenas aparecen. -->
+      <p id="error-pedido" class="error" role="alert"></p>
+
+      <!-- type="submit": envía el formulario. JS lo intercepta y en vez de recargar la página arma el mensaje de WhatsApp.
+           El total también va en el botón: el cliente confirma sabiendo cuánto paga. -->
+      <button class="boton boton--ancho boton--enviar" type="submit">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Enviar pedido · <span id="total-boton">$0</span>
+      </button>
+    </form>
+  </dialog>
+
+  <!-- ===================== VISOR DE FOTOS ===================== -->
+  <!-- Muestra en grande la foto de un plato. JS cambia la imagen y el nombre antes de abrirlo. -->
+  <dialog id="visor" class="visor" aria-labelledby="visor-nombre">
+    <button id="cerrar-visor" class="visor__cerrar" type="button" aria-label="Cerrar foto">
+      <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <img id="visor-foto" src="" alt="">
+    <p id="visor-nombre"></p>
+  </dialog>
+
+  <!-- Scripts al final con defer: el HTML se muestra primero y el JS corre cuando la página ya está lista.
+       Primero los datos (menu.js) y después la lógica (app.js, que escribiremos en el paso 5). -->
+  <script src="js/menu.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

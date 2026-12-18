@@ -1,0 +1,4 @@
+# Archivos del sistema y del editor que no deben subirse
+.DS_Store
+Thumbs.db
+.vscode/
