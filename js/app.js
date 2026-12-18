@@ -639,7 +639,35 @@ function escucharFormulario() {
     const mensaje = armarMensaje(carrito, datos);
     const url = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(mensaje)}`;
     window.open(url, "_blank", "noopener");
+    mostrarAvisoEnviado(url);
   });
+
+  // Aviso después de enviar. No vaciamos el carrito solos: el cliente podría volver sin haber
+  // tocado "Enviar" en WhatsApp. Que decida él con "Listo, vaciar carrito".
+  const dialogo = document.getElementById("carrito");
+  const aviso = document.getElementById("pedido-enviado");
+
+  function mostrarAvisoEnviado(url) {
+    document.getElementById("reabrir-whatsapp").href = url;
+    dialogo.classList.add("carrito--enviado");
+    aviso.hidden = false;
+    dialogo.scrollTop = 0;
+  }
+  function ocultarAvisoEnviado() {
+    dialogo.classList.remove("carrito--enviado");
+    aviso.hidden = true;
+  }
+
+  document.getElementById("volver-pedido").addEventListener("click", ocultarAvisoEnviado);
+  document.getElementById("nuevo-pedido").addEventListener("click", () => {
+    carrito = [];
+    actualizarCarrito();
+    form.comentarios.value = ""; // nombre y dirección se mantienen: sirven para el próximo pedido
+    ocultarAvisoEnviado();
+    dialogo.close();
+  });
+  // Si cierra el panel con el aviso abierto, la próxima vez que lo abra ve su pedido normal.
+  dialogo.addEventListener("close", ocultarAvisoEnviado);
 }
 
 

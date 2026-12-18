@@ -1036,19 +1036,31 @@ address {
   color: var(--arroz);
   font-weight: 700;
 }
+/* Redes: fila de botones redondos solo con icono. */
 .redes {
   list-style: none;
   padding: 0;
-  display: grid;
-  gap: var(--esp-1);
+  display: flex;
+  gap: var(--esp-2);
   margin-top: var(--esp-2);
 }
 .redes a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--esp-2);
-  min-height: 44px;             /* área táctil cómoda en el celular */
+  display: grid;
+  place-items: center;
+  width: 44px;                  /* área táctil cómoda en el celular */
+  height: 44px;
+  border: 2px solid var(--arroz);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
+.redes a:hover,
+.redes a:focus-visible {
+  background: var(--salmon);
+  border-color: var(--salmon);
+  color: var(--cafe);
+}
+
 .footer__legal {
   margin-top: var(--esp-5);
   padding-top: var(--esp-3);
@@ -1203,6 +1215,48 @@ body.con-barra {
 .carrito__vacio span {
   font-size: 0.9rem;
   opacity: 0.75;
+}
+
+/* Aviso "pedido enviado". Mientras se muestra, el dialog lleva la clase .carrito--enviado
+   y escondemos los pasos: así el aviso ocupa todo el panel. */
+.carrito--enviado .paso,
+.carrito--enviado .formulario {
+  display: none;
+}
+.enviado {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-4) var(--esp-3);
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+.enviado__check {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--blanco);
+  font-size: 2rem;
+  animation: salto 0.4s ease-out;
+}
+.enviado strong {
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  font-size: 1.4rem;
+}
+.enviado__volver {
+  border: none;
+  background: none;
+  color: var(--cafe);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
 }
 
 .carrito__total {
